@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Campus Connect | Welcome</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0367A5;
+            --success-green: #198038;
+            --bg-light: #F5F7FA;
+            --white: #fff;
+            --shadow: 0 2px 8px rgba(0,0,0,0.14);
+            --border-radius: 14px;
+        }
+        body {
+            min-height:100vh;
+            font-family:'Segoe UI',Arial,sans-serif;
+            margin:0;
+            color:var(--primary-blue);
+            position:relative;
+            /* set up stacking context */
+            overflow: hidden;
+        }
+        .bg-blur {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: url('assets/images/college.avif') center center/cover no-repeat, var(--bg-light);
+            filter: blur(14px) brightness(0.93);
+            z-index: 0;
+        }
+        .landing-container {
+            max-width:420px; margin: 7% auto 0 auto; background: var(--white);
+            border-radius: var(--border-radius); box-shadow: var(--shadow);
+            padding:2.8rem 2rem 2.3rem 2rem; text-align:center;
+            opacity: 0.97;
+            position: relative;
+            z-index: 2;
+        }
+        .landing-logo { width:86px; height:86px; border-radius:50%; overflow:hidden; margin:0 auto 1.3rem auto;}
+        .landing-logo img { width:100%; height:100%; object-fit:cover;}
+        h1 { font-weight: 900; font-size:2.2rem; margin-bottom:1rem; }
+        p.lead { color: #333; font-size:1.13rem; font-weight:470; margin-bottom:2.2rem; }
+        .cta-btn {
+            display:inline-block; margin-top:1rem; background: var(--primary-blue);
+            color:#fff; font-size:1.14rem; font-weight: 600; border:none; padding:0.8rem 2.2rem; border-radius:5px;
+            text-decoration:none; box-shadow: var(--shadow); transition:background .2s;
+        }
+        .cta-btn:hover { background:#024a7a; }
+        .info { margin-top:2.7rem; color:var(--success-green); font-size:1.04rem;}
+        @media (max-width:600px) { .landing-container{padding:1.2rem 0.25rem;} }
+    </style>
+</head>
+<body>
+    <div class="bg-blur"></div>
+    <div class="landing-container">
+        <div class="landing-logo"><img src="assets/images/logo.png" alt="CampusConnect Logo"/></div>
+        <h1>Welcome to Campus Connect</h1>
+        <p class="lead">
+            One place for all your<br/><b>student, teacher, and admin activities.</b><br/>
+            Secure &amp; easy record management, anytime, anywhere.
+        </p>
+        <a class="cta-btn" href="login/login.html">
+            <i class="fas fa-arrow-right-to-bracket"></i> Login
+        </a>
+        <div class="info"><i class="fas fa-lock"></i> Your personal data is safe &amp; encrypted.</div>
+    </div>
+</body>
+</html>

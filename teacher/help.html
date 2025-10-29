@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Help | Campus Connect Teacher</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0367A5; --success-green: #198038; --warning-yellow: #F1C21B;
+            --text-dark: #1C1C1C; --text-gray: #6F6F6F; --bg-neutral: #F5F7FA;
+            --error-red: #DA1E28; --white: #fff; --shadow: 0 2px 8px rgba(0,0,0,0.1);
+            --border-radius: 10px; --transition: all 0.3s ease;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box;}
+        body { background: var(--bg-neutral); color: var(--text-dark);}
+        .navbar { display: flex; justify-content: space-between; align-items: center; background: var(--white); padding: 1rem 2rem; box-shadow: var(--shadow);}
+        .nav-left { display: flex; align-items: center; gap: 0.5rem;}
+        .nav-logo { width: 50px; height: 50px; border-radius: 50%; overflow: hidden;}
+        .nav-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%;}
+        .nav-title { font-size: 1.5rem; font-weight: 700; color: var(--primary-blue);}
+        .sidebar {
+            position: fixed; top: 82px; left: 0; width: 260px; height: calc(100vh - 82px);
+            background: linear-gradient(180deg, var(--primary-blue), #024a7a); color: var(--white); overflow-y: auto; z-index: 90;
+        }
+        .sidebar ul { list-style: none; padding: 1rem 0;}
+        .sidebar ul li { margin: 0.2rem 0;}
+        .sidebar ul li a { display: flex; align-items: center; gap: 0.8rem; padding: 1rem 1.5rem; color: var(--white); text-decoration: none; border-left: 3px solid transparent; transition: var(--transition);}
+        .sidebar ul li a:hover, .sidebar ul li a.active { background-color: rgba(255,255,255,0.1); border-left-color: var(--warning-yellow); transform: translateX(5px);}
+        .sidebar ul li a i { width: 20px; text-align: center;}
+        .content { margin-left: 260px; padding: 2rem; min-height: calc(100vh - 82px);}
+        .welcome-section { background: linear-gradient(135deg, var(--primary-blue), var(--success-green)); color: var(--white); padding: 2rem; border-radius: var(--border-radius); margin-bottom: 2rem; text-align: center;}
+        .welcome-section h1 { font-size: 2.5rem; margin-bottom: 0.5rem;}
+        .help-section { background: var(--white); border-radius: var(--border-radius); box-shadow: var(--shadow); padding: 2rem 1.5rem; max-width: 700px; margin: 0 auto;}
+        .help-section .faq { margin-bottom: 1.5rem; }
+        .help-section .faq h3 { color: var(--primary-blue);}
+        .help-section ul { margin: 1.2rem 0 0 1.5rem; }
+        .query-form label { font-weight: 600; color: var(--primary-blue);}
+        .query-form textarea { width: 100%; height: 90px; padding: 0.8rem; border-radius: 0.4rem; border: 1px solid #ccc; font-size: 1rem; margin-bottom: 1rem;}
+        .query-form button { background: var(--primary-blue); color: var(--white); padding: 0.6rem 1.5rem; border: none; border-radius: 0.4rem; font-weight: bold; cursor: pointer; }
+        .query-form button:hover { background: #025a91;}
+        @media (max-width: 900px) { .content { padding: 1rem; } .help-section { padding: 1rem 0.5rem; } }
+        @media (max-width: 768px) { .sidebar { transform: translateX(-100%);} .content{margin-left:0;} .navbar{padding:1rem;} .nav-title{font-size:1.2rem;} .welcome-section h1{font-size:2rem;} }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left"><div class="nav-logo"><img src="../assets/images/logo.png" alt="Logo"></div><span class="nav-title">Campus Connect</span></div>
+    </nav>
+    <aside class="sidebar">
+        <ul>
+            <li><a href="teacher-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="my-classes.html"><i class="fas fa-book"></i> My Classes</a></li>
+            <li><a href="attendance.html"><i class="fas fa-calendar-check"></i> Attendance</a></li>
+            <li><a href="gradebook.html"><i class="fas fa-clipboard-list"></i> Gradebook</a></li>
+            <li><a href="profile.html"><i class="fas fa-user"></i> My Profile</a></li>
+            <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+            <li><a href="help.html" class="active"><i class="fas fa-life-ring"></i> Help</a></li>
+        </ul>
+    </aside>
+    <main class="content">
+        <div class="welcome-section">
+            <h1><i class="fas fa-life-ring"></i> Help &amp; Support</h1>
+            <p>Find answers to common questions or submit a support ticket.</p>
+        </div>
+        <div class="help-section">
+            <div class="faq">
+                <h3>Frequently Asked Questions</h3>
+                <ul>
+                    <li>How do I mark attendance? — Use the "Attendance" section in the sidebar.</li>
+                    <li>How do I edit grades? — Visit the "Gradebook" section and use the input boxes for each student.</li>
+                    <li>Need more help? Use the form below.</li>
+                </ul>
+            </div>
+            <form class="query-form" onsubmit="event.preventDefault(); sendQuery();">
+                <label for="queryText">Describe your issue or question:</label>
+                <textarea id="queryText" required placeholder="Type your support request here..."></textarea>
+                <button type="submit">Send Query</button>
+            </form>
+        </div>
+    </main>
+    <script>
+        function sendQuery() {
+            const text = document.getElementById("queryText").value;
+            if (!text.trim()) {
+                alert("Please enter a query.");
+                return;
+            }
+            // TODO: Integrate with backend to actually submit queries
+            alert("Your query has been sent! (This is a demo; integrate with backend.)");
+            document.getElementById("queryText").value = "";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance | Campus Connect Teacher</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0367A5; --success-green: #198038; --warning-yellow: #F1C21B;
+            --text-dark: #1C1C1C; --text-gray: #6F6F6F; --bg-neutral: #F5F7FA;
+            --error-red: #DA1E28; --white: #fff; --shadow: 0 2px 8px rgba(0,0,0,0.1); --border-radius: 10px; --transition: all 0.3s ease;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg-neutral); color: var(--text-dark);}
+        .navbar { display: flex; justify-content: space-between; align-items: center; background: var(--white); padding: 1rem 2rem; box-shadow: var(--shadow);}
+        .nav-left { display: flex; align-items: center; gap: 0.5rem;}
+        .nav-logo { width: 50px; height: 50px; border-radius: 50%; overflow: hidden;}
+        .nav-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%;}
+        .nav-title { font-size: 1.5rem; font-weight: 700; color: var(--primary-blue);}
+        .sidebar {
+            position: fixed; top: 82px; left: 0; width: 260px; height: calc(100vh - 82px);
+            background: linear-gradient(180deg, var(--primary-blue), #024a7a); color: var(--white); overflow-y: auto; z-index: 90;}
+        .sidebar ul { list-style: none; padding: 1rem 0;}
+        .sidebar ul li { margin: 0.2rem 0;}
+        .sidebar ul li a { display: flex; align-items: center; gap: 0.8rem; padding: 1rem 1.5rem; color: var(--white); text-decoration: none; border-left: 3px solid transparent; transition: var(--transition);}
+        .sidebar ul li a:hover, .sidebar ul li a.active { background-color: rgba(255,255,255,0.1); border-left-color: var(--warning-yellow); transform: translateX(5px);}
+        .sidebar ul li a i { width: 20px; text-align: center;}
+        .content { margin-left: 260px; padding: 2rem; min-height: calc(100vh - 82px);}
+        .welcome-section { background: linear-gradient(135deg, var(--primary-blue), var(--success-green)); color: var(--white); padding: 2rem; border-radius: var(--border-radius); margin-bottom: 2rem; text-align: center;}
+        .welcome-section h1 { font-size: 2.5rem; margin-bottom: 0.5rem;}
+        .attendance-section { background: var(--white); border-radius: var(--border-radius); box-shadow: var(--shadow); padding: 2rem 1.5rem; max-width: 1100px; margin: 0 auto;}
+        .top-bar { margin-bottom: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;}
+        .top-bar label { font-weight: 600; color: var(--primary-blue);}
+        .top-bar select, .top-bar input[type="date"] {
+            padding: 0.6rem 1rem; border-radius: 0.4rem; border: 1px solid #ccc; font-size: 1rem;}
+        .attendance-table { width: 100%; border-collapse: collapse;}
+        .attendance-table th, .attendance-table td { padding: 0.8rem; border-bottom: 1px solid var(--bg-neutral);}
+        .attendance-table th { background: var(--bg-neutral); font-weight: 600; text-align: left;}
+        .attendance-table tr:last-child td { border-bottom: none; }
+        .mark-btn, .save-btn {
+            background: var(--primary-blue); color: #fff; padding: 0.4rem 1rem; border: none; border-radius: 0.4rem; font-size: 1rem;
+            cursor: pointer; transition: background .2s;
+        }
+        .mark-btn:hover, .save-btn:hover { background: #025a91;}
+        @media (max-width: 900px) { .content { padding: 1rem; } .attendance-section { padding: 1rem 0.5rem; } }
+        @media (max-width: 768px) { .sidebar { transform: translateX(-100%);} .content{margin-left:0;} .navbar{padding:1rem;} .nav-title{font-size:1.2rem;} .welcome-section h1{font-size:2rem;} }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="nav-logo"><img src="../assets/images/logo.png" alt="Logo"></div>
+            <span class="nav-title">Campus Connect</span>
+        </div>
+    </nav>
+    <aside class="sidebar">
+        <ul>
+            <li><a href="teacher-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="my-classes.html"><i class="fas fa-book"></i> My Classes</a></li>
+            <li><a href="attendance.html" class="active"><i class="fas fa-calendar-check"></i> Attendance</a></li>
+            <li><a href="gradebook.html"><i class="fas fa-clipboard-list"></i> Gradebook</a></li>
+            <li><a href="profile.html"><i class="fas fa-user"></i> My Profile</a></li>
+            <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+            <li><a href="help.html"><i class="fas fa-life-ring"></i> Help</a></li>
+        </ul>
+    </aside>
+    <main class="content">
+        <div class="welcome-section">
+            <h1><i class="fas fa-calendar-check"></i> Attendance</h1>
+            <p>Mark and review attendance for your classes.</p>
+        </div>
+        <div class="attendance-section">
+            <div class="top-bar">
+                <label for="classSelect">Class: </label>
+                <select id="classSelect">
+                    <option value="CS401">B.Tech CSE - Algorithms</option>
+                    <option value="MCA101">MCA - DBMS</option>
+                </select>
+                <label for="dateInput">Date: </label>
+                <input type="date" id="dateInput">
+                <button class="save-btn" onclick="saveAttendance()">Save Attendance</button>
+            </div>
+            <table class="attendance-table" id="attendanceTable">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="attendanceTableBody">
+                    <tr>
+                        <td>STU001</td>
+                        <td>Rahul Sharma</td>
+                        <td>
+                            <select>
+                                <option value="present">Present</option>
+                                <option value="absent">Absent</option>
+                                <option value="late">Late</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>STU002</td>
+                        <td>Sonia Mehta</td>
+                        <td>
+                            <select>
+                                <option value="present">Present</option>
+                                <option value="absent">Absent</option>
+                                <option value="late">Late</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <!-- Add more students dynamically as needed -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+    <script>
+        function saveAttendance() {
+            alert('Attendance has been saved! (Backend integration required.)');
+        }
+    </script>
+</body>
+</html>

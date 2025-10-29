@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard | Campus Connect</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0367A5;
+            --success-green: #198038;
+            --warning-yellow: #F1C21B;
+            --text-dark: #1C1C1C;
+            --text-gray: #6F6F6F;
+            --bg-neutral: #F5F7FA;
+            --error-red: #DA1E28;
+            --white: #fff;
+            --shadow: 0 2px 8px rgba(0,0,0,0.1);
+            --border-radius: 10px;
+            --transition: all 0.3s ease;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box;}
+        body { background: var(--bg-neutral); color: var(--text-dark); line-height: 1.6;}
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            background: var(--white); padding: 1rem 2rem; box-shadow: var(--shadow);
+            position: sticky; top: 0; z-index: 100;
+        }
+        .nav-left { display: flex; align-items: center; gap: 0.5rem;}
+        .nav-logo { width: 50px; height: 50px; border-radius: 50%; overflow: hidden;}
+        .nav-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%;}
+        .nav-title { font-size: 1.5rem; font-weight: 700; color: var(--primary-blue);}
+        .nav-right { display: flex; align-items: center; gap: 1rem;}
+        .nav-icon {
+            font-size: 1.2rem; color: var(--primary-blue); cursor: pointer;
+            padding: 0.5rem; border-radius: 50%; transition: var(--transition); position: relative;
+        }
+        .nav-icon:hover { background-color: var(--bg-neutral); transform: scale(1.1);}
+        .notification-badge {
+            position: absolute; top: 0; right: 0; background-color: var(--error-red);
+            color: var(--white); border-radius: 50%; width: 18px; height: 18px; font-size: 0.7rem;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .sidebar {
+            position: fixed; top: 82px; left: 0; width: 260px; height: calc(100vh - 82px);
+            background: linear-gradient(180deg, var(--primary-blue), #024a7a);
+            color: var(--white); overflow-y: auto; z-index: 90; transition: var(--transition);
+        }
+        .sidebar ul { list-style: none; padding: 1rem 0;}
+        .sidebar ul li { margin: 0.2rem 0;}
+        .sidebar ul li a {
+            display: flex; align-items: center; gap: 0.8rem;
+            padding: 1rem 1.5rem; color: var(--white); text-decoration: none;
+            transition: var(--transition); border-left: 3px solid transparent;
+        }
+        .sidebar ul li a:hover, .sidebar ul li a.active {
+            background-color: rgba(255,255,255,0.1); border-left-color: var(--warning-yellow); transform: translateX(5px);
+        }
+        .sidebar ul li a i { width: 20px; text-align: center;}
+        .content { margin-left: 260px; padding: 2rem; min-height: calc(100vh - 82px);}
+        .welcome-section {
+            background: linear-gradient(135deg, var(--primary-blue), var(--success-green));
+            color: var(--white); padding: 2rem; border-radius: var(--border-radius);
+            margin-bottom: 2rem; text-align: center;
+        }
+        .welcome-section h1 { font-size: 2.5rem; margin-bottom: 0.5rem;}
+        .welcome-section p { font-size: 1.1rem; opacity: 0.9;}
+        .dashboard-cards {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem; margin-bottom: 2rem;
+        }
+        .card {
+            background-color: var(--white); padding: 1.5rem; border-radius: var(--border-radius);
+            box-shadow: var(--shadow); transition: var(--transition);
+            border-top: 4px solid var(--primary-blue);
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 4px 20px rgba(0,0,0,0.15);}
+        .card h3 {
+            color: var(--primary-blue); margin-bottom: 1rem; font-size: 1.3rem;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .card-icon { font-size: 1.5rem;}
+        .stat-number { font-size: 2rem; font-weight: bold; color: var(--primary-blue);}
+        .stat-label { color: var(--text-gray); font-size: 0.9rem;}
+        .card.full-width { grid-column: 1 / -1;}
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%);}
+            .content { margin-left: 0; padding: 1rem;}
+            .navbar { padding: 1rem;}
+            .nav-title { font-size: 1.2rem;}
+            .welcome-section h1 { font-size: 2rem;}
+            .dashboard-cards { grid-template-columns: 1fr;}
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="nav-logo"><img src="../assets/images/logo.png" alt="Logo"></div>
+            <span class="nav-title">Campus Connect</span>
+        </div>
+        <div class="nav-right">
+            <i class="fas fa-bell nav-icon" title="Notifications"><span class="notification-badge" id="notifCount">3</span></i>
+            <i class="fas fa-question-circle nav-icon" title="Help"></i>
+            <i class="fas fa-user-circle nav-icon" title="Profile"></i>
+        </div>
+    </nav>
+    <aside class="sidebar">
+        <ul>
+            <li><a href="admin-dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="manage-users.html"><i class="fas fa-users"></i> Manage Users</a></li>
+            <li><a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+            <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+        </ul>
+    </aside>
+    <main class="content">
+        <div class="welcome-section">
+            <h1>Welcome, <span id="adminNamePlaceholder">Admin</span>!</h1>
+            <p>Monitor and manage the entire campus system.</p>
+        </div>
+        <div class="dashboard-cards">
+            <!-- Total Students Card -->
+            <div class="card">
+                <h3><i class="fas fa-user-graduate card-icon"></i> Total Students</h3>
+                <p><span class="stat-number" id="totalStudents">--</span></p>
+                <p class="stat-label">Enrolled Students</p>
+            </div>
+            <!-- Total Teachers Card -->
+            <div class="card">
+                <h3><i class="fas fa-chalkboard-teacher card-icon"></i> Total Teachers</h3>
+                <p><span class="stat-number" id="totalTeachers">--</span></p>
+                <p class="stat-label">Active Teachers</p>
+            </div>
+            <!-- Total Courses Card -->
+            <div class="card">
+                <h3><i class="fas fa-book card-icon"></i> Total Courses</h3>
+                <p><span class="stat-number" id="totalCourses">--</span></p>
+                <p class="stat-label">Available Courses</p>
+            </div>
+            <!-- System Status Card -->
+            <div class="card">
+                <h3><i class="fas fa-server card-icon"></i> System Status</h3>
+                <p><span class="stat-number" id="systemStatus">Online</span></p>
+                <p class="stat-label">All Services Running</p>
+            </div>
+        </div>
+        <!-- Recent Activity (optional) -->
+        <div class="card full-width">
+            <h3><i class="fas fa-clock card-icon"></i> Recent Admin Activity</h3>
+            <ul id="recentActivity">
+                <li>Loading recent activity...</li>
+            </ul>
+        </div>
+    </main>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simulate loading admin dashboard data
+            loadAdminDashboard();
+        });
+
+        function loadAdminDashboard() {
+            // TODO: Replace with real API calls to your backend
+            // Simulate API response
+            setTimeout(() => {
+                document.getElementById('totalStudents').textContent = '1,247';
+                document.getElementById('totalTeachers').textContent = '89';
+                document.getElementById('totalCourses').textContent = '156';
+                document.getElementById('systemStatus').textContent = 'Online';
+                
+                document.getElementById('recentActivity').innerHTML = `
+                    <li>New student registration: John Doe (STU001234)</li>
+                    <li>Course "Advanced Mathematics" updated by Dr. Smith</li>
+                    <li>System backup completed successfully</li>
+                    <li>Monthly report generated</li>
+                `;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mentorship | Campus Connect Teacher</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0367A5; --success-green: #198038; --warning-yellow: #F1C21B;
+            --text-dark: #1C1C1C; --text-gray: #6F6F6F; --bg-neutral: #F5F7FA;
+            --error-red: #DA1E28; --white: #fff; --shadow: 0 2px 8px rgba(0,0,0,0.1);
+            --border-radius: 10px; --transition: all 0.3s ease;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box;}
+        body { background: var(--bg-neutral); color: var(--text-dark);}
+        .navbar { display: flex; justify-content: space-between; align-items: center; background: var(--white); padding: 1rem 2rem; box-shadow: var(--shadow);}
+        .nav-left { display: flex; align-items: center; gap: 0.5rem;}
+        .nav-logo { width: 50px; height: 50px; border-radius: 50%; overflow: hidden;}
+        .nav-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%;}
+        .nav-title { font-size: 1.5rem; font-weight: 700; color: var(--primary-blue);}
+        .sidebar {
+            position: fixed; top: 82px; left: 0; width: 260px; height: calc(100vh - 82px); background: linear-gradient(180deg, var(--primary-blue), #024a7a); color: var(--white); overflow-y: auto;
+        }
+        .sidebar ul { list-style: none; padding: 1rem 0;}
+        .sidebar ul li { margin: 0.2rem 0;}
+        .sidebar ul li a { display: flex; align-items: center; gap: 0.8rem; padding: 1rem 1.5rem; color: var(--white); text-decoration: none; border-left: 3px solid transparent; transition: var(--transition);}
+        .sidebar ul li a:hover, .sidebar ul li a.active { background-color: rgba(255,255,255,0.1); border-left-color: var(--warning-yellow); transform: translateX(5px);}
+        .sidebar ul li a i { width: 20px; text-align: center;}
+        .content { margin-left: 260px; padding: 2rem; min-height: calc(100vh - 82px);}
+        .welcome-section { background: linear-gradient(135deg, var(--primary-blue), var(--success-green)); color: var(--white); padding: 2rem; border-radius: var(--border-radius); margin-bottom: 2rem; text-align: center;}
+        .welcome-section h1 { font-size: 2.5rem; margin-bottom: 0.5rem;}
+        .mentor-section { background: var(--white); border-radius: var(--border-radius); box-shadow: var(--shadow); padding: 2rem 1.5rem; max-width: 900px; margin: 0 auto;}
+        .mentor-section h2 { color: var(--primary-blue); margin-bottom: 1.3rem;}
+        .mentees-table { width: 100%; border-collapse: collapse;}
+        .mentees-table th, .mentees-table td { padding: 0.7rem; border-bottom: 1px solid var(--bg-neutral);}
+        .mentees-table th { background: var(--bg-neutral); font-weight: 600; text-align: left;}
+        .mentees-table tr:last-child td { border-bottom: none; }
+        @media (max-width: 900px) { .content { padding: 1rem; } .mentor-section { padding: 1rem 0.5rem; } }
+        @media (max-width: 768px) { .sidebar { transform: translateX(-100%);} .content{margin-left:0;} .navbar{padding:1rem;} .nav-title{font-size:1.2rem;} .welcome-section h1{font-size:2rem;} }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="nav-logo"><img src="../assets/images/logo.png" alt="Logo"></div>
+            <span class="nav-title">Campus Connect</span>
+        </div>
+    </nav>
+    <aside class="sidebar">
+        <ul>
+            <li><a href="teacher-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="my-classes.html"><i class="fas fa-book"></i> My Classes</a></li>
+            <li><a href="attendance.html"><i class="fas fa-calendar-check"></i> Attendance</a></li>
+            <li><a href="gradebook.html"><i class="fas fa-clipboard-list"></i> Gradebook</a></li>
+            <li><a href="profile.html"><i class="fas fa-user"></i> My Profile</a></li>
+            <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+            <li><a href="mentor.html" class="active"><i class="fas fa-chalkboard-teacher"></i> Mentorship</a></li>
+            <li><a href="help.html"><i class="fas fa-life-ring"></i> Help</a></li>
+        </ul>
+    </aside>
+    <main class="content">
+        <div class="welcome-section">
+            <h1><i class="fas fa-chalkboard-teacher"></i> Mentorship</h1>
+            <p>Monitor and support your assigned mentee students.</p>
+        </div>
+        <div class="mentor-section">
+            <h2>Your Mentees</h2>
+            <table class="mentees-table">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>STU0101</td>
+                        <td>Ravi Sharma</td>
+                        <td>ravi.sharma@student.edu</td>
+                        <td>Active</td>
+                        <td>Excellent progress</td>
+                    </tr>
+                    <tr>
+                        <td>STU0105</td>
+                        <td>Priya Singh</td>
+                        <td>priyasingh@student.edu</td>
+                        <td>Active</td>
+                        <td>Needs to submit assignment 3</td>
+                    </tr>
+                    <!-- More rows here, or dynamically rendered -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

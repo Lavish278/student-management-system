@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Users | Campus Connect</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0367A5; --success-green: #198038; --warning-yellow: #F1C21B;
+            --text-dark: #1C1C1C; --text-gray: #6F6F6F; --bg-neutral: #F5F7FA;
+            --error-red: #DA1E28; --white: #fff; --shadow: 0 2px 8px rgba(0,0,0,0.1);
+            --border-radius: 10px; --transition: all 0.3s ease;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg-neutral); color: var(--text-dark);}
+        .navbar { display: flex; justify-content: space-between; align-items: center; background: var(--white); padding: 1rem 2rem; box-shadow: var(--shadow);}
+        .nav-left { display: flex; align-items: center; gap: 0.5rem;}
+        .nav-logo { width: 50px; height: 50px; border-radius: 50%; overflow: hidden;}
+        .nav-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%;}
+        .nav-title { font-size: 1.5rem; font-weight: 700; color: var(--primary-blue);}
+        .nav-right { display: flex; align-items: center; gap: 1rem;}
+        .nav-icon { font-size: 1.2rem; color: var(--primary-blue); cursor: pointer; padding: 0.5rem; border-radius: 50%; transition: var(--transition);}
+        .nav-icon:hover { background-color: var(--bg-neutral); transform: scale(1.1);}
+        .notification-badge {
+            position: absolute; top: 0; right: 0; background-color: var(--error-red);
+            color: var(--white); border-radius: 50%; width: 18px; height: 18px; font-size: 0.7rem;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .sidebar {
+            position: fixed; top: 82px; left: 0; width: 260px; height: calc(100vh - 82px);
+            background: linear-gradient(180deg, var(--primary-blue), #024a7a);
+            color: var(--white); overflow-y: auto; z-index: 90; transition: var(--transition);
+        }
+        .sidebar ul { list-style: none; padding: 1rem 0;}
+        .sidebar ul li { margin: 0.2rem 0;}
+        .sidebar ul li a {
+            display: flex; align-items: center; gap: 0.8rem;
+            padding: 1rem 1.5rem; color: var(--white); text-decoration: none; border-left: 3px solid transparent; transition: var(--transition);
+        }
+        .sidebar ul li a:hover, .sidebar ul li a.active {
+            background-color: rgba(255,255,255,0.1); border-left-color: var(--warning-yellow); transform: translateX(5px);
+        }
+        .sidebar ul li a i { width: 20px; text-align: center;}
+        .content { margin-left: 260px; padding: 2rem; min-height: calc(100vh - 82px);}
+        .welcome-section { background: linear-gradient(135deg, var(--primary-blue), var(--success-green)); color: var(--white); padding: 2rem; border-radius: var(--border-radius); margin-bottom: 2rem; text-align: center;}
+        .welcome-section h1 { font-size: 2.5rem; margin-bottom: 0.5rem;}
+        /* Search/filter tools */
+        .search-bar { display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: center; }
+        .search-bar input, .search-bar select { padding: 0.7rem 1rem; border-radius: 0.4rem; border: 1px solid #ccc; font-size: 1rem;}
+        .user-table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: var(--border-radius); box-shadow: var(--shadow);}
+        .user-table th, .user-table td { padding: 0.8rem; border-bottom: 1px solid var(--bg-neutral);}
+        .user-table th { background: var(--bg-neutral); font-weight: 600; text-align: left;}
+        .user-table tr:last-child td { border-bottom: none; }
+        .user-role-admin { color: var(--error-red); font-weight: bold;}
+        .user-role-teacher { color: var(--success-green);}
+        .user-role-student { color: var(--primary-blue);}
+        .action-btn {
+            background: var(--primary-blue); color: #fff;
+            padding: 0.4rem 1rem; border: none; border-radius: 0.4rem; font-size: 1rem;
+            cursor: pointer; transition: background .2s;
+        }
+        .action-btn:hover { background: #025a91;}
+        @media (max-width: 900px) { .content { padding: 1rem; } }
+        @media (max-width: 768px) { .sidebar { transform: translateX(-100%);} .content{margin-left:0;} .navbar{padding:1rem;} }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left"><div class="nav-logo"><img src="../assets/images/logo.png" alt="Logo"></div><span class="nav-title">Campus Connect</span></div>
+        <div class="nav-right">
+            <i class="fas fa-bell nav-icon" title="Notifications"><span class="notification-badge">1</span></i>
+            <i class="fas fa-question-circle nav-icon" title="Help"></i>
+            <i class="fas fa-user-circle nav-icon" title="Profile"></i>
+        </div>
+    </nav>
+    <aside class="sidebar">
+        <ul>
+            <li><a href="admin-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="manage-users.html" class="active"><i class="fas fa-users"></i> Manage Users</a></li>
+            <li><a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+            <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+        </ul>
+    </aside>
+    <main class="content">
+        <div class="welcome-section">
+            <h1><i class="fas fa-users"></i> Manage Users</h1>
+            <p>Search, filter, edit or remove users in the system.</p>
+        </div>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search by name or email" oninput="filterTable()">
+            <select id="roleFilter" onchange="filterTable()">
+                <option value="">All Roles</option>
+                <option value="Admin">Admin</option>
+                <option value="Teacher">Teacher</option>
+                <option value="Student">Student</option>
+            </select>
+        </div>
+        <table class="user-table" id="userTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="userTableBody">
+                <tr>
+                    <td>1</td>
+                    <td>Jane Admin</td>
+                    <td>admin1@campus.edu</td>
+                    <td><span class="user-role-admin">Admin</span></td>
+                    <td>Active</td>
+                    <td><button class="action-btn" onclick="alert('Edit/Remove user coming soon!')">Edit</button></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Dr. Samuel Teacher</td>
+                    <td>teacher.sam@campus.edu</td>
+                    <td><span class="user-role-teacher">Teacher</span></td>
+                    <td>Active</td>
+                    <td><button class="action-btn" onclick="alert('Edit/Remove user coming soon!')">Edit</button></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Meena Student</td>
+                    <td>meena123@student.edu</td>
+                    <td><span class="user-role-student">Student</span></td>
+                    <td>Suspended</td>
+                    <td><button class="action-btn" onclick="alert('Edit/Remove user coming soon!')">Edit</button></td>
+                </tr>
+                <!-- More user rows from backend... -->
+            </tbody>
+        </table>
+    </main>
+    <script>
+        function filterTable() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const role = document.getElementById('roleFilter').value;
+            const rows = document.querySelectorAll('#userTableBody tr');
+            rows.forEach(row => {
+                const cells = row.children;
+                const name = cells[1].textContent.toLowerCase();
+                const email = cells[2].textContent.toLowerCase();
+                const roleText = cells[3].textContent;
+                let show = (!search || name.includes(search) || email.includes(search));
+                if (role) show = show && roleText.includes(role);
+                row.style.display = show ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
